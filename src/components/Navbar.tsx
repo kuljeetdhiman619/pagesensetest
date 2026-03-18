@@ -45,6 +45,7 @@ const routeList: RouteProps[] = [
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const trackNavClick = () => {
+    console.log("[PageSense] nav_click");
     const pagesenseQueue = (window as Window & {
       pagesense?: unknown[];
     }).pagesense;
