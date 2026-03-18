@@ -44,6 +44,15 @@ const routeList: RouteProps[] = [
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const trackNavClick = () => {
+    const pagesenseQueue = (window as Window & {
+      pagesense?: unknown[];
+    }).pagesense;
+
+    if (Array.isArray(pagesenseQueue)) {
+      pagesenseQueue.push(["trackEvent", "nav_click"]);
+    }
+  };
   return (
     <header className="sticky border-b-[1px] flex top-0 z-40 w-full h-[9vh] items-center bg-white dark:border-b-slate-700 dark:bg-background">
       <NavigationMenu className="mx-auto">
@@ -89,7 +98,10 @@ export const Navbar = () => {
                       rel="noreferrer noopener"
                       key={label}
                       href={href}
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => {
+                        trackNavClick();
+                        setIsOpen(false);
+                      }}
                       className={buttonVariants({ variant: "ghost" })}
                     >
                       {label}
@@ -108,6 +120,7 @@ export const Navbar = () => {
                 rel="noreferrer noopener"
                 href={route.href}
                 key={i}
+                onClick={trackNavClick}
                 className={`text-[19px] ${buttonVariants({
                   variant: "ghost",
                 })}`}
