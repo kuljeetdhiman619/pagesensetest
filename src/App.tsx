@@ -13,6 +13,7 @@ import { Services } from "./components/Services";
 import { Sponsors } from "./components/Sponsors";
 import { Team } from "./components/Team";
 import { Testimonials } from "./components/Testimonials";
+import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
       <FAQ />
       <Footer />
       <ScrollToTop />
+      <Analytics />
     </>
   );
 }
