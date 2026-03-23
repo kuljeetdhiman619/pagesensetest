@@ -46,12 +46,25 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const trackNavClick = () => {
     console.log("[PageSense] nav_click");
-    const pagesenseQueue = (window as Window & {
-      pagesense?: unknown[];
+    const pageSenseRef = (window as Window & {
+      pagesense?: unknown;
     }).pagesense;
 
-    if (Array.isArray(pagesenseQueue)) {
-      pagesenseQueue.push(["trackEvent", "nav_click"]);
+    if (Array.isArray(pageSenseRef)) {
+      pageSenseRef.push(["trackEvent", "nav_click"]);
+      return;
+    }
+
+    if (
+      pageSenseRef &&
+      typeof pageSenseRef === "object" &&
+      "push" in pageSenseRef &&
+      typeof (pageSenseRef as { push?: unknown }).push === "function"
+    ) {
+      (pageSenseRef as { push: (...args: unknown[]) => void }).push([
+        "trackEvent",
+        "nav_click",
+      ]);
     }
   };
   return (
